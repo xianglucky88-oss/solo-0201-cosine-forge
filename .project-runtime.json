@@ -47,6 +47,14 @@
     {
       "workflow_id": "oriented_area",
       "command": "python3 -m cosineforge.demo oriented_area"
+    },
+    {
+      "workflow_id": "bounded_fit",
+      "command": "python3 -m cosineforge.demo bounded_fit"
+    },
+    {
+      "workflow_id": "regional_seams",
+      "command": "python3 -m cosineforge.demo regional_seams"
     }
   ]
 }

@@ -14,7 +14,10 @@
         "fit",
         "derivative",
         "area",
-        "multiply_curves"
+        "multiply_curves",
+        "Region",
+        "BoundedFit",
+        "fit_bounded"
       ]
     },
     {
@@ -48,6 +51,17 @@
       "responsibility": "Build the common subdivision over the overlap of two curves.",
       "entries": [
         "common"
+      ]
+    },
+    {
+      "id": "bounded",
+      "path": "cosineforge/bounded.py",
+      "responsibility": "Fit full coverage under one budget and return a conditional error bound.",
+      "entries": [
+        "Certificate",
+        "Step",
+        "BoundedFit",
+        "fit_bounded"
       ]
     },
     {
@@ -112,6 +126,27 @@
       "responsibility": "Represent a finite interval with a representable affine scale.",
       "entries": [
         "Domain"
+      ]
+    },
+    {
+      "id": "envelope",
+      "path": "cosineforge/envelope.py",
+      "responsibility": "Bound residuals between observations with intersecting Lipschitz cones.",
+      "entries": [
+        "Reading",
+        "Gap",
+        "reading",
+        "Envelope",
+        "build"
+      ]
+    },
+    {
+      "id": "exact_series",
+      "path": "cosineforge/exact_series.py",
+      "responsibility": "Use exact arithmetic for the stored polynomial and its derivative bound.",
+      "entries": [
+        "value",
+        "slope_bound"
       ]
     },
     {
@@ -211,6 +246,36 @@
       "responsibility": "Evaluate directly using trigonometric basis identities as an independent path.",
       "entries": [
         "value"
+      ]
+    },
+    {
+      "id": "refinement",
+      "path": "cosineforge/refinement.py",
+      "responsibility": "Choose between tightening evidence and replacing a demonstrably poor segment.",
+      "entries": [
+        "Action",
+        "advance"
+      ]
+    },
+    {
+      "id": "regional_grid",
+      "path": "cosineforge/regional_grid.py",
+      "responsibility": "Price regional grids atomically and preserve points inherited across a split.",
+      "entries": [
+        "Grid",
+        "Cell",
+        "grid",
+        "acquire"
+      ]
+    },
+    {
+      "id": "regions",
+      "path": "cosineforge/regions.py",
+      "responsibility": "Declare contiguous source regions with separate one-sided sampling contracts.",
+      "entries": [
+        "nonnegative",
+        "Region",
+        "ordered"
       ]
     },
     {
@@ -495,6 +560,54 @@
         "Apply a local antiderivative to a pair of physical coordinates.",
         "Integrate each Chebyshev basis term in coefficient space."
       ]
+    },
+    {
+      "id": "bounded_fit",
+      "name": "验证有界全区拟合",
+      "entry": "cosineforge.bounded:fit_bounded",
+      "success": "有证据超差时重拟合，区间证据不足时加测",
+      "failure": "保留未达标上界和失败原因",
+      "verification": "python3 -m cosineforge.demo bounded_fit",
+      "module_ids": [
+        "regions",
+        "bounded",
+        "regional_grid",
+        "refinement",
+        "envelope",
+        "exact_series",
+        "reuse"
+      ],
+      "steps": [
+        "Declare contiguous source regions with separate one-sided sampling contracts.",
+        "Fit full coverage under one budget and return a conditional error bound.",
+        "Price regional grids atomically and preserve points inherited across a split.",
+        "Choose between tightening evidence and replacing a demonstrably poor segment.",
+        "Bound residuals between observations with intersecting Lipschitz cones.",
+        "Use exact arithmetic for the stored polynomial and its derivative bound.",
+        "Account for calls to a deterministic source and reuse coincident nodes."
+      ]
+    },
+    {
+      "id": "regional_seams",
+      "name": "验证断点双侧独立采样",
+      "entry": "cosineforge.bounded:fit_bounded",
+      "success": "按区域区分断点左右值且右侧归属一致",
+      "failure": "初始预算不够时无来源调用",
+      "verification": "python3 -m cosineforge.demo regional_seams",
+      "module_ids": [
+        "regions",
+        "regional_grid",
+        "reuse",
+        "piecewise",
+        "bounded"
+      ],
+      "steps": [
+        "Declare contiguous source regions with separate one-sided sampling contracts.",
+        "Price regional grids atomically and preserve points inherited across a split.",
+        "Account for calls to a deterministic source and reuse coincident nodes.",
+        "Bind segment data and the immutable lookup index.",
+        "Fit full coverage under one budget and return a conditional error bound."
+      ]
     }
   ],
   "complexity": {
@@ -508,7 +621,9 @@
       "有账本的独立采样",
       "保护可表示的采样网格",
       "子域坐标重表达",
-      "有方向的覆盖域积分"
+      "有方向的覆盖域积分",
+      "区域来源和浮点采样误差合同",
+      "用精确残差锥界调度全区探测和重拟合"
     ]
   }
 }

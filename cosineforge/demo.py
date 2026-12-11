@@ -1,25 +1,69 @@
 """Exercise smooth fitting, coverage and composite calculus through public results."""
 
 import sys
+from fractions import Fraction
 from math import cos, isclose, sin
 
 from .adaptive import fit
 from .audit import report
 from .batch import query
+from .bounded import fit_bounded
 from .combine import multiply_curves
 from .continuity import jumps
 from .differentiate import derivative
 from .domain import Domain
+from .exact_series import value as exact_value
 from .integrate import area
 from .nodes import PrecisionLimit
 from .observe import collect
+from .regions import Region
 from .remesh import rebase
 from .reuse import BudgetExhausted, Observations
 from .series import Series
 from .truncate import drop
 
 
+def bounded_example(flow):
+    if flow == "bounded_fit":
+        region = Region(Domain(0, 1), lambda x: x * x, 2, Fraction(1, 2**52))
+        limited = fit_bounded((region,), degree=1, tolerance="0.12", budget=5)
+        assert limited.status == "limited" and limited.curve.edges == (0, 1)
+        assert limited.certificates[0].status == "sample_limit"
+        result = fit_bounded((region,), degree=1, tolerance="0.12", budget=64)
+        assert result.status == "bounded" and result.used <= 64
+        assert {step.kind for step in result.steps} == {"probe", "split"}
+        for certificate, segment in zip(result.certificates, result.curve.segments):
+            midpoint = (Fraction(segment.domain.lo) + Fraction(segment.domain.hi)) / 2
+            assert abs(midpoint**2 - exact_value(segment, midpoint)) <= certificate.upper
+            assert certificate.upper <= Fraction("0.12")
+    else:
+        calls = []
+
+        def sample(value, x):
+            calls.append((value, x))
+            return value
+
+        regions = (
+            Region(Domain(-1, 0), lambda x: sample(1, x), 0),
+            Region(Domain(0, 1), lambda x: sample(3, x), 0),
+        )
+        try:
+            fit_bounded(regions, degree=1, tolerance=0, budget=9)
+        except BudgetExhausted:
+            assert calls == []
+        else:
+            raise AssertionError("initial grids exceeded the global budget")
+        result = fit_bounded(regions, degree=1, tolerance=0, budget=10)
+        assert result.status == "bounded" and result.curve.edges == (-1, 0, 1)
+        assert (1, 0) in calls and (3, 0) in calls and len(calls) == result.used == 10
+        assert result.exact_value(Fraction(-1, 10)) == 1 and result.exact_value(0) == 3
+    print(f"{flow} PASS (source calls {result.used}; segments {len(result.certificates)})")
+
+
 def run(flow):
+    if flow in {"bounded_fit", "regional_seams"}:
+        bounded_example(flow)
+        return
     field = lambda x: cos(6 * x)
     result = fit(field, Domain(-1.0, 1.0), degree=8, tolerance=1e-7, budget=1500)
     curve = result.curve
