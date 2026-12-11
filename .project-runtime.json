@@ -1,0 +1,52 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q cosineforge",
+  "workflow_checks": [
+    {
+      "workflow_id": "fit",
+      "command": "python3 -m cosineforge.demo fit"
+    },
+    {
+      "workflow_id": "adaptive",
+      "command": "python3 -m cosineforge.demo adaptive"
+    },
+    {
+      "workflow_id": "evaluate",
+      "command": "python3 -m cosineforge.demo evaluate"
+    },
+    {
+      "workflow_id": "calculus",
+      "command": "python3 -m cosineforge.demo calculus"
+    },
+    {
+      "workflow_id": "algebra",
+      "command": "python3 -m cosineforge.demo algebra"
+    },
+    {
+      "workflow_id": "audit",
+      "command": "python3 -m cosineforge.demo audit"
+    },
+    {
+      "workflow_id": "sample_grid",
+      "command": "python3 -m cosineforge.demo sample_grid"
+    },
+    {
+      "workflow_id": "precision",
+      "command": "python3 -m cosineforge.demo precision"
+    },
+    {
+      "workflow_id": "restrict",
+      "command": "python3 -m cosineforge.demo restrict"
+    },
+    {
+      "workflow_id": "oriented_area",
+      "command": "python3 -m cosineforge.demo oriented_area"
+    }
+  ]
+}

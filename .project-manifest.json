@@ -1,0 +1,514 @@
+{
+  "name": "solo-0201-cosine-forge",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "__init__",
+      "path": "cosineforge/__init__.py",
+      "responsibility": "Budgeted Chebyshev approximation and piecewise calculus.",
+      "entries": [
+        "Domain",
+        "Series",
+        "Piecewise",
+        "Fit",
+        "fit",
+        "derivative",
+        "area",
+        "multiply_curves"
+      ]
+    },
+    {
+      "id": "adaptive",
+      "path": "cosineforge/adaptive.py",
+      "responsibility": "Allocate whole grids to worst-error segments while preserving coverage on exhaustion.",
+      "entries": [
+        "Fit",
+        "fit"
+      ]
+    },
+    {
+      "id": "audit",
+      "path": "cosineforge/audit.py",
+      "responsibility": "Compare recurrence results and independent source samples over each segment.",
+      "entries": [
+        "report"
+      ]
+    },
+    {
+      "id": "batch",
+      "path": "cosineforge/batch.py",
+      "responsibility": "Evaluate ordered external queries without changing result order.",
+      "entries": [
+        "query"
+      ]
+    },
+    {
+      "id": "boundaries",
+      "path": "cosineforge/boundaries.py",
+      "responsibility": "Build the common subdivision over the overlap of two curves.",
+      "entries": [
+        "common"
+      ]
+    },
+    {
+      "id": "clenshaw",
+      "path": "cosineforge/clenshaw.py",
+      "responsibility": "Evaluate a Chebyshev series via the backward recurrence.",
+      "entries": [
+        "evaluate"
+      ]
+    },
+    {
+      "id": "clip",
+      "path": "cosineforge/clip.py",
+      "responsibility": "Enumerate the covered intersection of an integration window and each segment.",
+      "entries": [
+        "pieces"
+      ]
+    },
+    {
+      "id": "combine",
+      "path": "cosineforge/combine.py",
+      "responsibility": "Multiply piecewise polynomials while honoring each operand's subdivision.",
+      "entries": [
+        "multiply_curves"
+      ]
+    },
+    {
+      "id": "continuity",
+      "path": "cosineforge/continuity.py",
+      "responsibility": "Read both values at every interior junction.",
+      "entries": [
+        "jumps"
+      ]
+    },
+    {
+      "id": "cover",
+      "path": "cosineforge/cover.py",
+      "responsibility": "Enforce an ordered, gap-free partition.",
+      "entries": [
+        "validate"
+      ]
+    },
+    {
+      "id": "demo",
+      "path": "cosineforge/demo.py",
+      "responsibility": "Exercise smooth fitting, coverage and composite calculus through public results.",
+      "entries": [
+        "run"
+      ]
+    },
+    {
+      "id": "differentiate",
+      "path": "cosineforge/differentiate.py",
+      "responsibility": "Differentiate in normalized coordinates and apply the physical scale.",
+      "entries": [
+        "derivative"
+      ]
+    },
+    {
+      "id": "domain",
+      "path": "cosineforge/domain.py",
+      "responsibility": "Represent a finite interval with a representable affine scale.",
+      "entries": [
+        "Domain"
+      ]
+    },
+    {
+      "id": "fit",
+      "path": "cosineforge/fit.py",
+      "responsibility": "Fit and independently probe one segment using the caller's sample ledger.",
+      "entries": [
+        "segment"
+      ]
+    },
+    {
+      "id": "integrate",
+      "path": "cosineforge/integrate.py",
+      "responsibility": "Integrate over a composite window with compensated term summation.",
+      "entries": [
+        "area"
+      ]
+    },
+    {
+      "id": "lobatto",
+      "path": "cosineforge/lobatto.py",
+      "responsibility": "Construct the endpoint-including interpolation grid.",
+      "entries": [
+        "grid"
+      ]
+    },
+    {
+      "id": "locate",
+      "path": "cosineforge/locate.py",
+      "responsibility": "Locate a segment with a right-side rule at interior junctions.",
+      "entries": [
+        "index"
+      ]
+    },
+    {
+      "id": "nodes",
+      "path": "cosineforge/nodes.py",
+      "responsibility": "Map a grid to physical coordinates and detect collapsed samples.",
+      "entries": [
+        "PrecisionLimit",
+        "position"
+      ]
+    },
+    {
+      "id": "observe",
+      "path": "cosineforge/observe.py",
+      "responsibility": "Collect separate interpolation and validation observations in one budget transaction.",
+      "entries": [
+        "sample_points",
+        "collect"
+      ]
+    },
+    {
+      "id": "piecewise",
+      "path": "cosineforge/piecewise.py",
+      "responsibility": "Bind segment data and the immutable lookup index.",
+      "entries": [
+        "Piecewise"
+      ]
+    },
+    {
+      "id": "primitive",
+      "path": "cosineforge/primitive.py",
+      "responsibility": "Integrate each Chebyshev basis term in coefficient space.",
+      "entries": [
+        "primitive"
+      ]
+    },
+    {
+      "id": "probes",
+      "path": "cosineforge/probes.py",
+      "responsibility": "Construct a separate half-offset validation grid.",
+      "entries": [
+        "grid"
+      ]
+    },
+    {
+      "id": "product",
+      "path": "cosineforge/product.py",
+      "responsibility": "Multiply two local series via Chebyshev product identities.",
+      "entries": [
+        "multiply"
+      ]
+    },
+    {
+      "id": "quality",
+      "path": "cosineforge/quality.py",
+      "responsibility": "Publish empirical maximum error and its physical coordinate.",
+      "entries": [
+        "Quality",
+        "assess"
+      ]
+    },
+    {
+      "id": "reference",
+      "path": "cosineforge/reference.py",
+      "responsibility": "Evaluate directly using trigonometric basis identities as an independent path.",
+      "entries": [
+        "value"
+      ]
+    },
+    {
+      "id": "remesh",
+      "path": "cosineforge/remesh.py",
+      "responsibility": "Express one polynomial on a subinterval in its local coordinate basis.",
+      "entries": [
+        "rebase"
+      ]
+    },
+    {
+      "id": "reuse",
+      "path": "cosineforge/reuse.py",
+      "responsibility": "Account for calls to a deterministic source and reuse coincident nodes.",
+      "entries": [
+        "BudgetExhausted",
+        "Observations"
+      ]
+    },
+    {
+      "id": "segment_integral",
+      "path": "cosineforge/segment_integral.py",
+      "responsibility": "Apply a local antiderivative to a pair of physical coordinates.",
+      "entries": [
+        "between"
+      ]
+    },
+    {
+      "id": "series",
+      "path": "cosineforge/series.py",
+      "responsibility": "Validate finite coefficients and expose physical-coordinate evaluation.",
+      "entries": [
+        "Series"
+      ]
+    },
+    {
+      "id": "split",
+      "path": "cosineforge/split.py",
+      "responsibility": "Bisect a domain only if the midpoint remains strictly internal.",
+      "entries": [
+        "halves"
+      ]
+    },
+    {
+      "id": "tails",
+      "path": "cosineforge/tails.py",
+      "responsibility": "Compute coefficient-tail magnitude for numerical inspection.",
+      "entries": [
+        "l1"
+      ]
+    },
+    {
+      "id": "transform",
+      "path": "cosineforge/transform.py",
+      "responsibility": "Convert Lobatto values into standard (unprimed) Chebyshev coefficients.",
+      "entries": [
+        "coefficients"
+      ]
+    },
+    {
+      "id": "truncate",
+      "path": "cosineforge/truncate.py",
+      "responsibility": "Clip polynomial degree and attach a uniform discarded-term bound.",
+      "entries": [
+        "drop"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "fit",
+      "name": "验证拟合代理",
+      "entry": "cosineforge.adaptive:fit",
+      "success": "实参被映射到节点并拟合到给定探测误差",
+      "failure": "模型可用状态由独立探测残差决定",
+      "verification": "python3 -m cosineforge.demo fit",
+      "module_ids": [
+        "lobatto",
+        "observe",
+        "transform",
+        "series",
+        "quality"
+      ],
+      "steps": [
+        "Construct the endpoint-including interpolation grid.",
+        "Collect separate interpolation and validation observations in one budget transaction.",
+        "Convert Lobatto values into standard (unprimed) Chebyshev coefficients.",
+        "Validate finite coefficients and expose physical-coordinate evaluation.",
+        "Publish empirical maximum error and its physical coordinate."
+      ]
+    },
+    {
+      "id": "adaptive",
+      "name": "限额自适应细分",
+      "entry": "cosineforge.adaptive:fit",
+      "success": "先处理误差较大的区段并保持完整覆盖",
+      "failure": "预算不足返回原分段及样本限额状态",
+      "verification": "python3 -m cosineforge.demo adaptive",
+      "module_ids": [
+        "adaptive",
+        "split",
+        "reuse",
+        "quality",
+        "cover"
+      ],
+      "steps": [
+        "Allocate whole grids to worst-error segments while preserving coverage on exhaustion.",
+        "Bisect a domain only if the midpoint remains strictly internal.",
+        "Account for calls to a deterministic source and reuse coincident nodes.",
+        "Publish empirical maximum error and its physical coordinate.",
+        "Enforce an ordered, gap-free partition."
+      ]
+    },
+    {
+      "id": "evaluate",
+      "name": "保持输入顺序的批查询",
+      "entry": "cosineforge.batch:query",
+      "success": "边界及重复查询保持确定归属和输入次序",
+      "failure": "区间外不做外推",
+      "verification": "python3 -m cosineforge.demo evaluate",
+      "module_ids": [
+        "locate",
+        "clenshaw",
+        "batch",
+        "continuity",
+        "piecewise"
+      ],
+      "steps": [
+        "Locate a segment with a right-side rule at interior junctions.",
+        "Evaluate a Chebyshev series via the backward recurrence.",
+        "Evaluate ordered external queries without changing result order.",
+        "Read both values at every interior junction.",
+        "Bind segment data and the immutable lookup index."
+      ]
+    },
+    {
+      "id": "calculus",
+      "name": "计算代理积分和导数",
+      "entry": "cosineforge.integrate:area",
+      "success": "积分与解析样例核对并计算物理坐标导数",
+      "failure": "区段归属遗漏会使跨段结果偏差",
+      "verification": "python3 -m cosineforge.demo calculus",
+      "module_ids": [
+        "differentiate",
+        "primitive",
+        "integrate",
+        "segment_integral",
+        "continuity"
+      ],
+      "steps": [
+        "Differentiate in normalized coordinates and apply the physical scale.",
+        "Integrate each Chebyshev basis term in coefficient space.",
+        "Integrate over a composite window with compensated term summation.",
+        "Apply a local antiderivative to a pair of physical coordinates.",
+        "Read both values at every interior junction."
+      ]
+    },
+    {
+      "id": "algebra",
+      "name": "组合不同覆盖范围的曲线",
+      "entry": "cosineforge.combine:multiply_curves",
+      "success": "用共同覆盖和切点对齐后计算乘积与裁剪误差界",
+      "failure": "无共同覆盖不能构造乘积",
+      "verification": "python3 -m cosineforge.demo algebra",
+      "module_ids": [
+        "product",
+        "combine",
+        "boundaries",
+        "remesh",
+        "truncate"
+      ],
+      "steps": [
+        "Multiply two local series via Chebyshev product identities.",
+        "Multiply piecewise polynomials while honoring each operand's subdivision.",
+        "Build the common subdivision over the overlap of two curves.",
+        "Express one polynomial on a subinterval in its local coordinate basis.",
+        "Clip polynomial degree and attach a uniform discarded-term bound."
+      ]
+    },
+    {
+      "id": "audit",
+      "name": "经验误差与接缝审计",
+      "entry": "cosineforge.audit:report",
+      "success": "用独立坐标检查最大绝对误差并检查接缝跳跃",
+      "failure": "稀疏探测可能漏检尖峰",
+      "verification": "python3 -m cosineforge.demo audit",
+      "module_ids": [
+        "audit",
+        "probes",
+        "quality",
+        "nodes",
+        "continuity"
+      ],
+      "steps": [
+        "Compare recurrence results and independent source samples over each segment.",
+        "Construct a separate half-offset validation grid.",
+        "Publish empirical maximum error and its physical coordinate.",
+        "Map a grid to physical coordinates and detect collapsed samples.",
+        "Read both values at every interior junction."
+      ]
+    },
+    {
+      "id": "sample_grid",
+      "name": "有账本的独立采样",
+      "entry": "cosineforge.observe:collect",
+      "success": "重读同一物理样点不再次调用源函数",
+      "failure": "整组样点无法承受时不开始新采样",
+      "verification": "python3 -m cosineforge.demo sample_grid",
+      "module_ids": [
+        "observe",
+        "lobatto",
+        "probes",
+        "reuse",
+        "nodes"
+      ],
+      "steps": [
+        "Collect separate interpolation and validation observations in one budget transaction.",
+        "Construct the endpoint-including interpolation grid.",
+        "Construct a separate half-offset validation grid.",
+        "Account for calls to a deterministic source and reuse coincident nodes.",
+        "Map a grid to physical coordinates and detect collapsed samples."
+      ]
+    },
+    {
+      "id": "precision",
+      "name": "保护可表示的采样网格",
+      "entry": "cosineforge.adaptive:fit",
+      "success": "保持双子分段的预算原子性",
+      "failure": "首次网格坍缩时报告精度边界",
+      "verification": "python3 -m cosineforge.demo precision",
+      "module_ids": [
+        "adaptive",
+        "nodes",
+        "domain",
+        "split",
+        "observe"
+      ],
+      "steps": [
+        "Allocate whole grids to worst-error segments while preserving coverage on exhaustion.",
+        "Map a grid to physical coordinates and detect collapsed samples.",
+        "Represent a finite interval with a representable affine scale.",
+        "Bisect a domain only if the midpoint remains strictly internal.",
+        "Collect separate interpolation and validation observations in one budget transaction."
+      ]
+    },
+    {
+      "id": "restrict",
+      "name": "子域坐标重表达",
+      "entry": "cosineforge.remesh:rebase",
+      "success": "重映射后在重叠的物理点保留数值",
+      "failure": "拒绝越界子域",
+      "verification": "python3 -m cosineforge.demo restrict",
+      "module_ids": [
+        "remesh",
+        "domain",
+        "transform",
+        "series"
+      ],
+      "steps": [
+        "Express one polynomial on a subinterval in its local coordinate basis.",
+        "Represent a finite interval with a representable affine scale.",
+        "Convert Lobatto values into standard (unprimed) Chebyshev coefficients.",
+        "Validate finite coefficients and expose physical-coordinate evaluation."
+      ]
+    },
+    {
+      "id": "oriented_area",
+      "name": "有方向的覆盖域积分",
+      "entry": "cosineforge.integrate:area",
+      "success": "翻转积分方向只改变符号且零宽区间为零",
+      "failure": "范围越界被拒绝",
+      "verification": "python3 -m cosineforge.demo oriented_area",
+      "module_ids": [
+        "integrate",
+        "clip",
+        "segment_integral",
+        "primitive"
+      ],
+      "steps": [
+        "Integrate over a composite window with compensated term summation.",
+        "Enumerate the covered intersection of an integration window and each segment.",
+        "Apply a local antiderivative to a pair of physical coordinates.",
+        "Integrate each Chebyshev basis term in coefficient space."
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "验证拟合代理",
+      "限额自适应细分",
+      "保持输入顺序的批查询",
+      "计算代理积分和导数",
+      "组合不同覆盖范围的曲线",
+      "经验误差与接缝审计",
+      "有账本的独立采样",
+      "保护可表示的采样网格",
+      "子域坐标重表达",
+      "有方向的覆盖域积分"
+    ]
+  }
+}
