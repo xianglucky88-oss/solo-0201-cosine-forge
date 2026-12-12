@@ -65,7 +65,33 @@ assert all(item.upper == 0 for item in report.certificates)
 
 误差界的前提是调用方提供有效的源 Lipschitz 常数，以及转换成浮点后的样本绝对误差上限 `sample_error`。默认零误差适用于返回精确值的来源。误差区间与 `exact_value` 使用有理数计算，针对存储系数和实际区间端点所定义的多项式。原有 `curve(x)` 仍用浮点计算。`bounded` 表示所有段的上界达到容差，`limited` 保留未达标的上界和限制原因。
 
+## 乘积交付与验收
+
+两份已发布的分段代理通过原乘积入口 `cosineforge.combine:multiply_curves` 合成共同覆盖上的乘积分段；`cosineforge.delivery:deliver(left, right)` 只在其结果外绑定接收方所需的查询与求导层，返回 `Delivery`。交叠细分仍取两侧全部原断点，内部断点处查询归右段；重表达改用系数空间的精确仿射变换（有理数展开 Chebyshev/单项式基后正确舍入），因此宽度只容得下两个相邻浮点端点的交叠也不会触发采样网格坍缩。乘积系数在有理数累加后一次舍入，交换两件顺序或改用等价分段重交，物理坐标读数与变化率一致。
+
+```python
+from cosineforge import Domain, Piecewise, Series, deliver
+
+left = Piecewise((Series(Domain(-1, 0), (0.5, 0.5)),
+                  Series(Domain(0, 1), (2.5, -0.5))))
+right = Piecewise((Series(Domain(-0.5, 1.5), (1.75, 1.0, 0.5)),))
+delivery = deliver(left, right)          # 内部仍调用 multiply_curves
+record = delivery.at(0.0)                # PointAcceptance
+record.value                             # 乘积读数（float，溢出为 ±inf）
+record.derivative                        # 原物理坐标下的逐段变化率
+record.reading.status                    # zero | subnormal | finite | overflow
+record.rate.status                      # 每个通道独立判定
+report = delivery.check([-0.25, 0.0, 0.4, 1.0])
+report.overflow_reports                  # 超出有限表示范围的通道单独列出
+```
+
+查询与求导走存储系数的精确有理数车道（端点也按记录的精确二进制值处理），再正确舍入到 float64：正常非零结果相对误差远小于 `1e-9`；次正规结果按一个最小浮点间距（`2**-1074`）核对且非零符号正确；精确零报告为 `zero` 与 `0.0`。乘积或变化率超出有限表示范围时，对应通道报告 `overflow`（带符号），另一可表示通道仍可正常取得；极端尺度的系数以 `Series.scale_exp` 的二的幂车道保存，不要求系数本身全部落在普通浮点量级。
+
+接收方只有交件时，可用 `delivery.to_json()` / `Delivery.from_json(text)` 或 `write_json` / `read_json` 传递自包含负载（各段端点、Chebyshev 系数与车道指数），重载后的 `Delivery` 提供相同的 `query`/`derivative`/`at`/`check`，不引用原代理或仪器。`cosineforge.acceptance.accept(left, right, points)` 是同一流程的验收别名。
+
 | 命令 | 预期行为 |
 | --- | --- |
 | `python3 -m cosineforge.demo bounded_fit` | 对二次曲线先重拟合再收紧证据，复核全区上界和预算耗尽结果 |
 | `python3 -m cosineforge.demo regional_seams` | 分别读取断点两侧、验证初始化预算原子性和查询归右规则 |
+| `python3 -m cosineforge.demo product_delivery` | 经原乘积入口交付可独立查询/求导的分段结果，覆盖一端点宽交叠、次正规、真零与溢出分项报告 |
+| `python3 -m unittest discover -s tests` | 运行交付合同的 unittest 套件（9 项） |

@@ -17,6 +17,7 @@
 | `cosineforge.batch:query` | 边界及重复查询保持确定归属和输入次序 | 区间外不做外推 |
 | `cosineforge.integrate:area` | 积分与解析样例核对并计算物理坐标导数 | 区段归属遗漏会使跨段结果偏差 |
 | `cosineforge.combine:multiply_curves` | 用共同覆盖和切点对齐后计算乘积与裁剪误差界 | 无共同覆盖不能构造乘积 |
+| `cosineforge.delivery:deliver` | 经原乘积入口交付自包含分段，接收方独立查询读数与物理变化率 | 窄交叠不拒绝；溢出通道单独报告且另一通道可取 |
 | `cosineforge.audit:report` | 用独立坐标检查最大绝对误差并检查接缝跳跃 | 稀疏探测可能漏检尖峰 |
 | `cosineforge.observe:collect` | 重读同一物理样点不再次调用源函数 | 整组样点无法承受时不开始新采样 |
 | `cosineforge.adaptive:fit` | 保持双子分段的预算原子性 | 首次网格坍缩时报告精度边界 |
@@ -34,7 +35,9 @@
 | `cosineforge/boundaries.py` | Build the common subdivision over the overlap of two curves. | `common` |
 | `cosineforge/clenshaw.py` | Evaluate a Chebyshev series via the backward recurrence. | `evaluate` |
 | `cosineforge/clip.py` | Enumerate the covered intersection of an integration window and each segment. | `pieces` |
-| `cosineforge/combine.py` | Multiply piecewise polynomials while honoring each operand's subdivision. | `multiply_curves` |
+| `cosineforge/combine.py` | Multiply piecewise polynomials while honoring each operand's subdivision. | `multiply_curves`, `deliver` |
+| `cosineforge/delivery.py` | Wrap the original product entry in a self-contained, independently queryable and differentiable delivery with per-channel range reports and JSON handover. | `Delivery`, `PointAcceptance`, `DeliveryReport`, `Channel`, `deliver`, `acceptance_report` |
+| `cosineforge/acceptance.py` | Accept two published proxies at recorded points through the delivery contract. | `accept`, `deliver` |
 | `cosineforge/continuity.py` | Read both values at every interior junction. | `jumps` |
 | `cosineforge/cover.py` | Enforce an ordered, gap-free partition. | `validate` |
 | `cosineforge/demo.py` | Exercise smooth fitting, coverage and composite calculus through public results. | `run` |
@@ -69,3 +72,4 @@
 
 - `bounded_fit` 验证有界全区拟合。有证据超差时重拟合，区间证据不足时加测。保留未达标上界和失败原因。
 - `regional_seams` 验证断点双侧独立采样。按区域区分断点左右值且右侧归属一致。初始预算不够时无来源调用。
+- `product_delivery` 经 `combine:multiply_curves` 交付接收方可独立查询和求导的乘积分段。精确系数走有理数累加与系数空间仿射重表达，窄到只含两个端点的交叠不拒绝；换序与等价分段在原物理坐标同标准。正常非零相对误差 ≤1e-9，次正规允许一个最小浮点间距且符号正确，真零可识别；读数或变化率超出有限表示范围时分通道报告，另一可表示通道仍可从交付（含 JSON 负载）取得。

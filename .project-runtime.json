@@ -55,6 +55,10 @@
     {
       "workflow_id": "regional_seams",
       "command": "python3 -m cosineforge.demo regional_seams"
+    },
+    {
+      "workflow_id": "product_delivery",
+      "command": "python3 -m cosineforge.demo product_delivery"
     }
   ]
 }

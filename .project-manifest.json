@@ -342,6 +342,29 @@
       "entries": [
         "drop"
       ]
+    },
+    {
+      "id": "delivery",
+      "path": "cosineforge/delivery.py",
+      "responsibility": "Build a self-contained queryable and differentiable product delivery through multiply_curves with per-channel range reports and JSON handover.",
+      "entries": [
+        "Delivery",
+        "PointAcceptance",
+        "DeliveryReport",
+        "Channel",
+        "deliver",
+        "acceptance_report"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "path": "cosineforge/acceptance.py",
+      "responsibility": "Accept two published piecewise proxies at recorded points with exact-reference tolerance semantics.",
+      "entries": [
+        "accept",
+        "deliver",
+        "Delivery"
+      ]
     }
   ],
   "workflows": [
@@ -607,6 +630,33 @@
         "Account for calls to a deterministic source and reuse coincident nodes.",
         "Bind segment data and the immutable lookup index.",
         "Fit full coverage under one budget and return a conditional error bound."
+      ]
+    },
+    {
+      "id": "product_delivery",
+      "name": "交付可独立查询求导的乘积分段结果",
+      "entry": "cosineforge.delivery:deliver",
+      "success": "窄交叠不拒绝、次正规与真零可辨、溢出分项报告且另一通道可取、换序与等价分段同标准",
+      "failure": "无共同覆盖不能构造乘积；超出有限表示范围的通道单独报告",
+      "verification": "python3 -m cosineforge.demo product_delivery",
+      "module_ids": [
+        "delivery",
+        "acceptance",
+        "combine",
+        "boundaries",
+        "product",
+        "remesh",
+        "exact_series",
+        "differentiate",
+        "series",
+        "domain"
+      ],
+      "steps": [
+        "Build the common subdivision over the overlap with original breakpoint ownership.",
+        "Remap each operand by exact coefficient-space affine composition so one-ULP overlaps never collapse.",
+        "Multiply Chebyshev series with exact rational accumulation and range-safe power-of-two lanes.",
+        "Deliver a self-contained Piecewise-backed Delivery with exact-lane readings and physical rates.",
+        "Classify zero, subnormal, finite and overflow channels per point and serialize the handover artifact."
       ]
     }
   ],

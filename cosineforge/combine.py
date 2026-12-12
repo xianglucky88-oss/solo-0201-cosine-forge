@@ -13,3 +13,24 @@ def multiply_curves(left, right):
             for d in common(left, right)
         )
     )
+
+
+def deliver(left, right=None):
+    """Build the product through :func:`multiply_curves` and wrap it.
+
+    Returns a self-contained
+    :class:`cosineforge.delivery.Delivery` that the receiver can query and
+    differentiate without the original proxies.  Imported lazily to keep the
+    product entry free of a delivery-layer dependency.
+    """
+    from .delivery import deliver as _deliver
+
+    if right is None:
+        return _deliver(left)
+    return _deliver(left, right)
+
+
+# Vocabulary aliases for callers that address the original product entry by
+# the handover/acceptance wording of the workflow contract.
+deliver_curves = deliver
+handover_curves = deliver
